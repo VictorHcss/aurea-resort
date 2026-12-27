@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { addMonths, monthGrid, pickStayDay, sameDayIn } from "@/lib/calendar";
 import { addDays, formatDateRange, isIsoDate, nightsBetween, todayAtResort } from "@/lib/dates";
 import { quote } from "@/lib/pricing";
+import { dishes, drinks, snacks } from "@/content/menu";
+import { findDishes, findDrinks } from "@/lib/menu";
 import { countdown } from "@/lib/reservation-view";
 import { staySchema } from "@/lib/stay";
 
@@ -66,4 +68,20 @@ test("textos da estadia: período e contagem", () => {
   assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-10"), "Faltam 3 dias");
   assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-12"), "É amanhã");
   assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-18"), "Estadia concluída");
+});
+
+test("cardápio: dieta e alergênicos não se contradizem", () => {
+  for (const { name, diet, allergens } of dishes) {
+    if (diet) assert.ok(!allergens.includes("peixe"), name);
+    if (diet === "vegano") assert.ok(!allergens.includes("leite") && !allergens.includes("ovos"), name);
+  }
+  for (const snack of snacks) assert.ok(drinks.some(({ name }) => name === snack.drink), snack.drink);
+});
+
+test("cardápio: restrições se somam e vegano também é vegetariano", () => {
+  const names = (...diets: Parameters<typeof findDishes>[2]) => findDishes(dishes, "jantar", diets).map(({ name }) => name);
+  assert.ok(names("vegetariano").includes("Pinhão na brasa"));
+  assert.ok(!names("vegetariano").includes("Truta da serra"));
+  assert.deepEqual(names("vegano", "semCastanhas", "semGluten"), ["Pinhão na brasa", "Creme de mandioquinha", "Sorbet de amora"]);
+  assert.ok(findDrinks(drinks, "semAlcool").every(({ strength }) => strength === 0));
 });

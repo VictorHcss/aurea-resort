@@ -14,7 +14,7 @@ export function StayAside({ suite, stay }: { suite: Suite; stay: Stay }) {
     <aside aria-label="Sua estadia" className="painel self-start overflow-hidden lg:sticky lg:top-6">
       <div className="relative isolate">
         <Photo name={suite.photo} className="h-44" sizes="(min-width: 1024px) 24rem, 100vw" decorative />
-        <div className="absolute inset-0 bg-linear-to-t from-[#14251d]/85 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-noite/85 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white">
           <p className="rotulo text-[0.6875rem] text-ouro-claro">Sua estadia</p>
           <p className="mt-1.5 font-titulo text-[2.125rem] leading-none">{suite.name}</p>

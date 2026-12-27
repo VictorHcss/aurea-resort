@@ -9,7 +9,7 @@ export default function HomePage() {
     <SitePage active="/" overlay>
       <section className="escuro relative isolate flex min-h-[38rem] flex-col justify-end bg-mata text-white lg:min-h-[min(100svh,56rem)]">
         <Photo name="resort" className="absolute! inset-0 -z-20" sizes="100vw" preload decorative reveal />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#14251d]/90 via-[#14251d]/45 to-[#14251d]/60" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-noite/90 via-noite/45 to-noite/60" />
         <div className="faixa pt-16 pb-14 lg:pb-20">
           <p className="rotulo text-ouro-claro">Serra da Mantiqueira / Brasil</p>
           <h1 className="mt-5 max-w-[12ch] text-[3.4375rem] text-white md:text-[5.625rem]">

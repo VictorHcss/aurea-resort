@@ -10,7 +10,7 @@ export type Feature = {
   note: string;
 };
 
-/** Lista de foto e texto usada em Gastronomia, Experiências e O Resort. */
+/** Lista de foto e texto usada em Experiências e O Resort. */
 export function FeatureList({ label, items, action }: { label: string; items: Feature[]; action: string }) {
   return (
     <div className="faixa grid gap-10 py-10 md:gap-7 md:py-19">

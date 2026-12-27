@@ -107,7 +107,7 @@ export function PageHero({
       {photo && (
         <>
           <Photo name={photo} className="absolute! inset-0 -z-20" sizes="100vw" preload decorative reveal />
-          <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#14251d]/85 to-[#14251d]/45" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-noite/85 to-noite/45" />
         </>
       )}
       <div className="faixa py-12 lg:py-19">
