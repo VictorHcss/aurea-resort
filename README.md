@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Áurea Resort
 
-## Getting Started
+Site e sistema de reservas de um resort fictício na Serra da Mantiqueira, feito como projeto de portfólio.
 
-First, run the development server:
+![Página inicial do Áurea Resort](docs/inicio.png)
+
+## O que dá para fazer
+
+- Conhecer o resort: acomodações com filtros, gastronomia, experiências e contato.
+- Buscar por datas e número de hóspedes, com vagas e preço total consultados na hora.
+- Reservar em seis etapas, com pagamento simulado: aprovado, pendente ou recusado.
+- Voltar à reserva com e-mail e código, compensar um pagamento pendente e cancelar no prazo.
+
+| Acomodações | Reserva |
+| --- | --- |
+| ![Lista de acomodações com filtros](docs/acomodacoes.png) | ![Etapa de pagamento simulado](docs/pagamento.png) |
+
+## Tecnologias
+
+Next.js 16 (App Router, Cache Components, Server Actions), React 19, TypeScript, Tailwind CSS 4, PostgreSQL, Drizzle ORM e Zod. O layout foi desenhado no Figma.
+
+## Como rodar
+
+Você precisa de Node 20.9 ou mais novo e do Docker.
 
 ```bash
+npm install
+cp .env.example .env
+docker compose up -d
+npm run db:setup   # aplica as migrações e cadastra as 15 unidades
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O Postgres usa a porta 5433, para não brigar com outro que já esteja na 5432.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Decisões técnicas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Um quarto nunca é vendido duas vezes.** Uma constraint `EXCLUDE USING gist` no Postgres recusa duas reservas confirmadas da mesma unidade em noites que se cruzam. Sozinha, ela tinha um efeito colateral: sob disputa, pedidos simultâneos se recusavam mutuamente e sobrava quarto vazio. Por isso cada reserva pega antes um lock transacional por acomodação (`pg_advisory_xact_lock`). Um teste dispara 12 pedidos ao mesmo tempo para 4 unidades e exige exatamente 4 reservas. Veja [`src/lib/reservations.ts`](src/lib/reservations.ts) e [`drizzle/0001_no_overlap.sql`](drizzle/0001_no_overlap.sql).
 
-## Learn More
+**As páginas de conteúdo não dependem do banco.** Textos e preços ficam em [`src/content`](src/content). O banco guarda unidades, reservas e mensagens. Se ele cair, o site continua no ar e a busca explica o que houve.
 
-To learn more about Next.js, take a look at the following resources:
+**O preço é sempre calculado no servidor.** O formulário envia datas e acomodação, nunca valores.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**O pagamento é simulado e não pede dados de cartão.** Quem testa escolhe o resultado. Um pagamento recusado não ocupa a unidade; um pendente a segura.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Datas são datas, não instantes.** A estadia circula como `AAAA-MM-DD`, e "hoje" é sempre o dia no resort, seja qual for o fuso de quem acessa.
 
-## Deploy on Vercel
+## Comandos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` e `npm start` | Versão de produção |
+| `npm run lint` e `npm run typecheck` | Análise estática |
+| `npm test` | Testes de datas e preços |
+| `npm run test:db` | Testes de reserva, concorrência e pagamento (exige o banco) |
+| `npm run db:generate` | Gera uma migração a partir do schema |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Publicar
+
+Funciona na Vercel ou em qualquer servidor Node. Defina `DATABASE_URL` com um Postgres que aceite a extensão `btree_gist` e rode `npm run db:setup` uma vez apontando para ele.
+
+## Limites conhecidos
+
+Não há cobrança real, envio de e-mail, conta com senha, painel da equipe nem limite de tentativas nos formulários.

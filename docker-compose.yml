@@ -1,0 +1,16 @@
+services:
+  aurea_db:
+    image: postgres:16-alpine
+    container_name: aurea_resort_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: aurea_resort
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

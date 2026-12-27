@@ -1,69 +1,87 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Photo } from "@/components/photo";
+import { SitePage } from "@/components/site-chrome";
+import { SuiteCard } from "@/components/suite-card";
+import { suites } from "@/content/suites";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <SitePage active="/" overlay>
+      <section className="escuro relative isolate flex min-h-[38rem] flex-col justify-end bg-mata text-white lg:min-h-[min(100svh,56rem)]">
+        <Photo name="resort" className="absolute! inset-0 -z-20" sizes="100vw" preload decorative />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#14251d]/90 via-[#14251d]/45 to-[#14251d]/60" />
+        <div className="faixa pt-16 pb-14 lg:pb-20">
+          <p className="rotulo text-ouro-claro">Serra da Mantiqueira / Brasil</p>
+          <h1 className="mt-5 max-w-[12ch] text-[3.4375rem] text-white md:text-[5.625rem]">
+            Uma experiência além da hospedagem.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-[30rem] md:text-lg">
+            Um refúgio entre a mata e as montanhas, onde o tempo encontra outro ritmo.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/reservar" className="botao botao-ouro">Consultar datas</Link>
+            <Link href="/o-resort" className="botao botao-claro">Descubra o resort</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="faixa grid items-center gap-8 py-12 md:grid-cols-2 lg:gap-16 lg:py-24">
+        <div className="max-md:contents">
+          <div>
+            <p className="rotulo text-mata">O refúgio</p>
+            <h2 className="mt-4 text-[2.6875rem] lg:text-[3.8125rem]">Deixe o mundo lá fora.</h2>
+            <p className="mt-5 max-w-[46ch] text-suave">
+              Arquitetura, silêncio e hospitalidade à altura da paisagem.
+            </p>
+          </div>
+          <Link href="/o-resort" className="botao botao-claro justify-self-start max-md:order-last md:mt-7">
+            Conheça o Áurea
+          </Link>
         </div>
-      </main>
-    </div>
+        <Photo name="arquitetura" className="h-58 md:h-110" />
+      </section>
+
+      <section className="faixa bg-areia py-12 lg:py-24">
+        <p className="rotulo text-mata">Acomodações</p>
+        <h2 className="mt-4 text-[2.6875rem] lg:text-[3.8125rem]">Espaço para respirar</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:mt-10">
+          {suites.slice(0, 2).map((suite) => <SuiteCard key={suite.slug} suite={suite} as="h3" />)}
+        </div>
+        <Link href="/acomodacoes" className="botao mt-6">Ver todas as acomodações</Link>
+      </section>
+
+      <section className="escuro bg-mata text-white md:grid md:grid-cols-2">
+        <Photo name="restaurante" className="h-64 md:h-full md:min-h-125" />
+        <div className="px-5.5 py-12 md:self-center lg:px-20">
+          <p className="rotulo text-ouro-claro">Gastronomia</p>
+          <h2 className="mt-4 text-[2.6875rem] text-white lg:text-[3.8125rem]">À mesa, a Mantiqueira.</h2>
+          <p className="mt-5 max-w-[42ch]">
+            Conheça o Raiz Restaurante e os coquetéis botânicos do Bruma Bar.
+          </p>
+          <Link href="/gastronomia" className="botao botao-claro mt-7">Explorar gastronomia</Link>
+        </div>
+      </section>
+
+      <section className="faixa py-12 lg:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="rotulo text-mata">Experiências</p>
+            <h2 className="mt-4 text-[2.6875rem] lg:text-[3.8125rem]">O tempo é seu.</h2>
+            <p className="mt-4 text-suave">Trilhas, spa e rituais ao ar livre.</p>
+          </div>
+          <Link href="/experiencias" className="botao">Ver experiências</Link>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-[2fr_1fr]">
+          <Photo name="experiencia" className="h-58 md:h-110" sizes="(min-width: 768px) 66vw, 100vw" />
+          <Photo name="spa" className="h-58 md:h-110" sizes="(min-width: 768px) 33vw, 100vw" />
+        </div>
+      </section>
+
+      <section className="faixa bg-areia py-14 text-center lg:py-20">
+        <h2 className="mx-auto max-w-[18ch] text-[2.6875rem] lg:text-[3.8125rem]">Sua próxima pausa.</h2>
+        <p className="mt-4 text-suave">Consulte as datas para sua estadia.</p>
+        <Link href="/reservar" className="botao mt-7">Reservar agora</Link>
+      </section>
+    </SitePage>
   );
 }
