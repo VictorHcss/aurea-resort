@@ -47,3 +47,21 @@ export const formatShortDate = (iso: string) =>
 
 /** 14/05/2027 */
 export const formatNumericDate = (iso: string) => iso.split("-").reverse().join("/");
+
+const format = (iso: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", ...options }).format(toMs(iso));
+
+/** quinta-feira, 13 de maio de 2027 */
+export const formatFullDate = (iso: string) => format(iso, { dateStyle: "full" });
+
+/** qui, 13 mai 2027 */
+export const formatCompactDate = (iso: string) =>
+  `${format(iso, { weekday: "short" }).replace(".", "")}, ${Number(iso.slice(8))} ${format(iso, { month: "short" }).replace(".", "")} ${iso.slice(0, 4)}`;
+
+/** 13 a 17 de maio de 2027, repetindo mês e ano só quando mudam. */
+export function formatDateRange(from: string, to: string): string {
+  const end = format(to, { dateStyle: "long" });
+  if (from.slice(0, 7) === to.slice(0, 7)) return `${Number(from.slice(8))} a ${end}`;
+  if (from.slice(0, 4) === to.slice(0, 4)) return `${formatShortDate(from)} a ${end}`;
+  return `${format(from, { dateStyle: "long" })} a ${end}`;
+}

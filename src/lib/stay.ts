@@ -5,7 +5,7 @@ import { addDays, isIsoDate, nightsBetween, todayAtResort } from "./dates";
 export const MIN_NIGHTS = 2;
 export const MAX_NIGHTS = 21;
 export const MAX_GUESTS = 6;
-const MAX_DAYS_AHEAD = 540;
+export const MAX_DAYS_AHEAD = 540;
 
 export const paymentMethods = {
   credito: "Cartão de crédito",

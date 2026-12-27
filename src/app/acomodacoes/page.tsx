@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
-import { SelectField } from "@/components/fields";
-import { PageHero, SitePage } from "@/components/site-chrome";
-import { SuiteCard } from "@/components/suite-card";
+import { SelectField } from "@/components/ui/fields";
+import { PageHero, SitePage } from "@/components/site/site-chrome";
+import { SuiteCard } from "@/components/site/suite-card";
 import { suites } from "@/content/suites";
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ function Collection({ filters }: { filters: Filters }) {
           {found.map((suite) => <SuiteCard key={suite.slug} suite={suite} />)}
         </div>
       ) : (
-        <p className="bg-white p-6">Nenhuma acomodação atende a esses filtros. Aumente o valor ou reduza o número de hóspedes.</p>
+        <p className="painel p-6">Nenhuma acomodação atende a esses filtros. Aumente o valor ou reduza o número de hóspedes.</p>
       )}
     </>
   );

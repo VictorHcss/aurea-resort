@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/logo";
+import { Photo } from "@/components/ui/photo";
+import { CONTACT_EMAIL } from "@/content/contact";
 import type { PhotoName } from "@/content/photos";
 import { MobileMenu } from "./mobile-menu";
-import { Photo } from "./photo";
 
 const links = [
   ["/", "Início"],
@@ -13,19 +15,6 @@ const links = [
 ] as const;
 
 type SiteHref = (typeof links)[number][0];
-
-export const CONTACT_EMAIL = "reservas@aurearesort.example";
-
-export function Logo({ dark = false }: { dark?: boolean }) {
-  return (
-    <Link href="/" aria-label="Áurea Resort, página inicial" className={dark ? "text-white" : "text-mata"}>
-      <span className="block font-titulo text-[1.875rem] leading-none font-medium tracking-wide">ÁUREA</span>
-      <span className={`mt-1 block text-[0.625rem] leading-none font-medium tracking-[0.42em] ${dark ? "text-ouro-claro" : ""}`}>
-        RESORT
-      </span>
-    </Link>
-  );
-}
 
 function SiteHeader({ active, overlay }: { active?: SiteHref; overlay: boolean }) {
   return (
@@ -42,7 +31,7 @@ function SiteHeader({ active, overlay }: { active?: SiteHref; overlay: boolean }
             key={href}
             href={href}
             aria-current={href === active ? "page" : undefined}
-            className="py-2 underline-offset-4 hover:underline aria-[current]:font-semibold"
+            className="relative py-2 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-ouro after:transition-transform after:duration-300 after:ease-suave hover:after:scale-x-100 aria-[current]:font-semibold aria-[current]:after:scale-x-100"
           >
             {label}
           </Link>
@@ -117,7 +106,7 @@ export function PageHero({
     <div className={`relative isolate bg-mata text-white ${photo ? "min-h-80 lg:min-h-[27.75rem]" : ""}`}>
       {photo && (
         <>
-          <Photo name={photo} className="absolute! inset-0 -z-20" sizes="100vw" preload decorative />
+          <Photo name={photo} className="absolute! inset-0 -z-20" sizes="100vw" preload decorative reveal />
           <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#14251d]/85 to-[#14251d]/45" />
         </>
       )}
@@ -127,33 +116,5 @@ export function PageHero({
         <p className="mt-4 max-w-[34rem]">{children}</p>
       </div>
     </div>
-  );
-}
-
-/** Cabeçalho verde e rodapé discreto da reserva e da área do hóspede. */
-export function AppPage({
-  label,
-  action,
-  children,
-}: {
-  label: string;
-  action: readonly [href: "/" | "/area-do-hospede" | "/reservar", text: string];
-  children: React.ReactNode;
-}) {
-  return (
-    <>
-      <header className="escuro faixa flex min-h-19 items-center justify-between gap-4 bg-mata py-4 text-white">
-        <Logo dark />
-        <p className="rotulo max-md:hidden">{label}</p>
-        <Link href={action[0]} className="botao botao-claro">{action[1]}</Link>
-      </header>
-      <main id="conteudo" className="faixa flex-1 pt-9 pb-12">{children}</main>
-      <footer className="faixa pb-8 text-[0.8125rem]">
-        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-linha pt-5">
-          <p className="font-semibold text-mata">Áurea Resort, projeto demonstrativo</p>
-          <p className="text-suave">Precisa de ajuda? {CONTACT_EMAIL}</p>
-        </div>
-      </footer>
-    </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { SitePage } from "@/components/site-chrome";
+import { SitePage } from "@/components/site/site-chrome";
 
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => console.error(error), [error]);

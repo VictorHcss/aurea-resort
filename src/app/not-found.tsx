@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SitePage } from "@/components/site-chrome";
+import { SitePage } from "@/components/site/site-chrome";
 
 export const metadata: Metadata = { title: "Página não encontrada" };
 

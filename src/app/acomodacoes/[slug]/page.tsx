@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Photo } from "@/components/photo";
-import { PageHero, SitePage } from "@/components/site-chrome";
-import { capacity } from "@/components/suite-card";
+import { Photo } from "@/components/ui/photo";
+import { PageHero, SitePage } from "@/components/site/site-chrome";
+import { capacity } from "@/components/site/suite-card";
 import { getSuite, suites } from "@/content/suites";
 import { formatBRL } from "@/lib/pricing";
 
@@ -50,16 +50,16 @@ async function Content({ params }: Pick<PageProps<"/acomodacoes/[slug]">, "param
               ))}
             </ul>
           </div>
-          <aside className="self-start bg-areia p-6.5">
+          <aside className="painel self-start p-6.5 lg:sticky lg:top-6">
             <p className="rotulo text-mata">Tarifa a partir de</p>
-            <p className="mt-5 font-titulo text-5xl leading-none text-mata">{formatBRL(suite.nightlyCents)}</p>
+            <p className="mt-5 font-titulo text-5xl leading-none text-mata lining-nums">{formatBRL(suite.nightlyCents)}</p>
             <p className="mt-4 mb-5 text-sm text-suave">Por noite, com café da manhã. Fins de semana e alta temporada têm outro valor.</p>
             <Link href={{ pathname: "/reservar", query: { suite: suite.slug } }} className="botao">Consultar datas</Link>
           </aside>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <Photo name={suite.photo} className="h-58 md:h-70" />
-          <Photo name="arquitetura" className="h-58 md:h-70" />
+          <Photo name={suite.photo} className="h-58 rounded-painel md:h-70" />
+          <Photo name="arquitetura" className="h-58 rounded-painel md:h-70" />
         </div>
       </div>
     </>

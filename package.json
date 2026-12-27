@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run db:up && npm run db:setup && next dev",
+    "dev:site": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test src/test/domain.test.ts",
     "test:db": "tsx --test src/test/reservations.db.test.ts",
+    "db:up": "docker compose up -d --wait",
     "db:generate": "drizzle-kit generate",
     "db:setup": "tsx src/db/setup.ts"
   },

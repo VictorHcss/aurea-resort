@@ -26,16 +26,18 @@ Você precisa de Node 20.9 ou mais novo e do Docker.
 ```bash
 npm install
 cp .env.example .env
-docker compose up -d
-npm run db:setup   # aplica as migrações e cadastra as 15 unidades
 npm run dev
 ```
+
+Com o Docker aberto, `npm run dev` sobe o banco, aplica as migrações, cadastra as 15 unidades e inicia o site em http://localhost:3000. Front e back rodam no mesmo processo do Next.js.
 
 O Postgres usa a porta 5433, para não brigar com outro que já esteja na 5432.
 
 ## Decisões técnicas
 
 **Um quarto nunca é vendido duas vezes.** Uma constraint `EXCLUDE USING gist` no Postgres recusa duas reservas confirmadas da mesma unidade em noites que se cruzam. Sozinha, ela tinha um efeito colateral: sob disputa, pedidos simultâneos se recusavam mutuamente e sobrava quarto vazio. Por isso cada reserva pega antes um lock transacional por acomodação (`pg_advisory_xact_lock`). Um teste dispara 12 pedidos ao mesmo tempo para 4 unidades e exige exatamente 4 reservas. Veja [`src/lib/reservations.ts`](src/lib/reservations.ts) e [`drizzle/0001_no_overlap.sql`](drizzle/0001_no_overlap.sql).
+
+**Os componentes são separados por perfil.** [`src/components/ui`](src/components/ui) tem a base comum (campos, calendário, selos, botões) e não conhece reservas; `hospede` e `site` montam as telas em cima dela. Uma futura área da recepção ganha a própria pasta e reaproveita a base, e os estados da reserva já ficam em um só lugar, [`src/lib/reservation-view.ts`](src/lib/reservation-view.ts). O calendário e as animações são feitos sem biblioteca, funcionam pelo teclado e respeitam quem prefere menos movimento.
 
 **As páginas de conteúdo não dependem do banco.** Textos e preços ficam em [`src/content`](src/content). O banco guarda unidades, reservas e mensagens. Se ele cair, o site continua no ar e a busca explica o que houve.
 
@@ -49,7 +51,8 @@ O Postgres usa a porta 5433, para não brigar com outro que já esteja na 5432.
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
+| `npm run dev` | Banco, back e front juntos |
+| `npm run dev:site` | Só o Next.js, sem mexer no banco |
 | `npm run build` e `npm start` | Versão de produção |
 | `npm run lint` e `npm run typecheck` | Análise estática |
 | `npm test` | Testes de datas e preços |

@@ -34,7 +34,7 @@ export function MobileMenu({ links }: { links: readonly (readonly [string, strin
         id="menu-celular"
         aria-label="Principal"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-20 border-t border-white/20 bg-mata pt-2 pb-6 text-white"
+        className="absolute inset-x-0 top-full z-20 animate-surgir border-t border-white/20 bg-mata pt-2 pb-6 text-white [animation-duration:260ms]"
       >
         {links.map(([href, label]) => (
           <Link

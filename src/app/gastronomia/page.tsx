@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FeatureList } from "@/components/feature-list";
-import { PageHero, SitePage } from "@/components/site-chrome";
+import { FeatureList } from "@/components/site/feature-list";
+import { PageHero, SitePage } from "@/components/site/site-chrome";
 
 export const metadata: Metadata = {
   title: "Gastronomia",

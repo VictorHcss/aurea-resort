@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, isIsoDate, nightsBetween, todayAtResort } from "@/lib/dates";
+import { addMonths, monthGrid, pickStayDay, sameDayIn } from "@/lib/calendar";
+import { addDays, formatDateRange, isIsoDate, nightsBetween, todayAtResort } from "@/lib/dates";
 import { quote } from "@/lib/pricing";
+import { countdown } from "@/lib/reservation-view";
 import { staySchema } from "@/lib/stay";
 
 test("datas: valida o calendário e atravessa meses", () => {
@@ -33,4 +35,35 @@ test("estadia: aplica mínimo de noites e recusa o passado", () => {
   assert.equal(parse(today, addDays(today, 1)), false);
   assert.equal(parse(addDays(today, -1), addDays(today, 3)), false);
   assert.equal(parse("", ""), false);
+});
+
+test("calendário: meses, grade e virada de ano", () => {
+  assert.equal(addMonths("2026-12", 1), "2027-01");
+  assert.equal(addMonths("2027-01", -1), "2026-12");
+  assert.equal(sameDayIn("2027-02", "2027-01-31"), "2027-02-28");
+  const may = monthGrid("2027-05");
+  assert.equal(may.length, 6);
+  // 1º de maio de 2027 é sábado.
+  assert.deepEqual(may[0], [null, null, null, null, null, null, "2027-05-01"]);
+  assert.equal(may.flat().filter(Boolean).length, 31);
+});
+
+test("calendário: trocar a entrada só mexe na saída quando precisa", () => {
+  const limits = { min: 2, max: 21 };
+  const range = { entrada: "2027-05-13", saida: "2027-05-17" };
+  const pick = (editing: "entrada" | "saida", day: string) => pickStayDay(range, editing, day, limits);
+  assert.deepEqual(pick("entrada", "2027-05-14").range, { entrada: "2027-05-14", saida: "2027-05-17" });
+  assert.deepEqual(pick("entrada", "2027-05-16").range, { entrada: "2027-05-16", saida: "2027-05-18" });
+  assert.deepEqual(pick("entrada", "2027-04-01").range, { entrada: "2027-04-01", saida: "2027-04-03" });
+  assert.deepEqual(pick("saida", "2027-05-20"), { range: { entrada: "2027-05-13", saida: "2027-05-20" }, next: "entrada" });
+  // Um dia antes da entrada recomeça a escolha.
+  assert.equal(pick("saida", "2027-05-10").next, "saida");
+});
+
+test("textos da estadia: período e contagem", () => {
+  assert.equal(formatDateRange("2027-05-13", "2027-05-17"), "13 a 17 de maio de 2027");
+  assert.equal(formatDateRange("2026-12-30", "2027-01-02"), "30 de dezembro de 2026 a 2 de janeiro de 2027");
+  assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-10"), "Faltam 3 dias");
+  assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-12"), "É amanhã");
+  assert.equal(countdown("2027-05-13", "2027-05-17", "2027-05-18"), "Estadia concluída");
 });

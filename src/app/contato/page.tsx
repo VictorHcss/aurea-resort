@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
-import { Photo } from "@/components/photo";
-import { CONTACT_EMAIL, PageHero, SitePage } from "@/components/site-chrome";
+import { ContactForm } from "@/components/site/contact-form";
+import { Photo } from "@/components/ui/photo";
+import { PageHero, SitePage } from "@/components/site/site-chrome";
+import { CONTACT_EMAIL } from "@/content/contact";
 
 export const metadata: Metadata = {
   title: "Contato",
@@ -27,7 +28,7 @@ export default function ContactPage() {
             <ContactForm />
           </section>
           <section aria-labelledby="local">
-            <Photo name="experiencia" className="h-58 md:h-75" preload />
+            <Photo name="experiencia" className="h-58 rounded-painel md:h-75" preload />
             <h2 id="local" className="mt-6 text-4xl">Serra da Mantiqueira, MG</h2>
             <p className="mt-4 text-sm text-suave">Estrada da Vista, km 12 (endereço ilustrativo)</p>
             <p className="mt-2 text-sm text-suave">Diariamente, 08h–20h · (35) 0000-2027</p>
@@ -38,7 +39,7 @@ export default function ContactPage() {
           <h2 id="perguntas" className="text-[2.6875rem] lg:text-[3.375rem]">Perguntas frequentes</h2>
           <dl className="mt-6 grid gap-4">
             {questions.map(([question, answer]) => (
-              <div key={question} className="border border-linha bg-white p-4">
+              <div key={question} className="rounded-painel border border-linha bg-white p-4 md:p-5">
                 <dt className="font-semibold text-mata">{question}</dt>
                 <dd className="mt-1.5 text-sm">{answer}</dd>
               </div>

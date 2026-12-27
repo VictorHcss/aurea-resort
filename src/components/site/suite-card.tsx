@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { Suite } from "@/content/suites";
 import { formatBRL } from "@/lib/pricing";
-import { Photo } from "./photo";
+import { Photo } from "@/components/ui/photo";
 
 export const capacity = (suite: Suite) => `${suite.maxGuests} hóspedes / ${suite.area} m²`;
 
 export function SuiteCard({ suite, as: Heading = "h2" }: { suite: Suite; as?: "h2" | "h3" }) {
   return (
-    <article className="flex flex-col bg-white">
-      <Photo name={suite.photo} className="h-58 md:h-70" />
+    <article className="painel group flex flex-col overflow-hidden">
+      <Photo name={suite.photo} className="h-58 md:h-70" zoom />
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="rotulo text-mata">{capacity(suite)}</p>
         <Heading className="mt-3 text-[2.125rem] md:text-[2.5rem]">{suite.name}</Heading>

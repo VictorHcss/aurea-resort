@@ -6,7 +6,7 @@ function createDb() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("Defina DATABASE_URL (veja .env.example).");
   // prepare: false mantém compatibilidade com poolers como o do Supabase/Neon.
-  const client = postgres(url, { connect_timeout: 5, prepare: false });
+  const client = postgres(url, { connect_timeout: 5, prepare: false, onnotice: () => {} });
   return drizzle(client, { schema });
 }
 

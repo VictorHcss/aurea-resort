@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { Photo } from "@/components/photo";
-import { SitePage } from "@/components/site-chrome";
-import { SuiteCard } from "@/components/suite-card";
+import { Photo } from "@/components/ui/photo";
+import { SitePage } from "@/components/site/site-chrome";
+import { SuiteCard } from "@/components/site/suite-card";
 import { suites } from "@/content/suites";
 
 export default function HomePage() {
   return (
     <SitePage active="/" overlay>
       <section className="escuro relative isolate flex min-h-[38rem] flex-col justify-end bg-mata text-white lg:min-h-[min(100svh,56rem)]">
-        <Photo name="resort" className="absolute! inset-0 -z-20" sizes="100vw" preload decorative />
+        <Photo name="resort" className="absolute! inset-0 -z-20" sizes="100vw" preload decorative reveal />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#14251d]/90 via-[#14251d]/45 to-[#14251d]/60" />
         <div className="faixa pt-16 pb-14 lg:pb-20">
           <p className="rotulo text-ouro-claro">Serra da Mantiqueira / Brasil</p>
@@ -38,7 +38,7 @@ export default function HomePage() {
             Conheça o Áurea
           </Link>
         </div>
-        <Photo name="arquitetura" className="h-58 md:h-110" />
+        <Photo name="arquitetura" className="h-58 rounded-painel md:h-110" />
       </section>
 
       <section className="faixa bg-areia py-12 lg:py-24">
@@ -72,8 +72,8 @@ export default function HomePage() {
           <Link href="/experiencias" className="botao">Ver experiências</Link>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-[2fr_1fr]">
-          <Photo name="experiencia" className="h-58 md:h-110" sizes="(min-width: 768px) 66vw, 100vw" />
-          <Photo name="spa" className="h-58 md:h-110" sizes="(min-width: 768px) 33vw, 100vw" />
+          <Photo name="experiencia" className="h-58 rounded-painel md:h-110" sizes="(min-width: 768px) 66vw, 100vw" />
+          <Photo name="spa" className="h-58 rounded-painel md:h-110" sizes="(min-width: 768px) 33vw, 100vw" />
         </div>
       </section>
 
