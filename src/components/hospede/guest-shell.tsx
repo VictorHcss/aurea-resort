@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { CONTACT_EMAIL } from "@/content/contact";
 
-/** Moldura da reserva e da área do hóspede. A recepção terá a sua própria. */
+/** Moldura da reserva e da área do hóspede. A recepção tem a sua própria. */
 export function GuestShell({
   label,
   action,

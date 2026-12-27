@@ -65,3 +65,13 @@ export function formatDateRange(from: string, to: string): string {
   if (from.slice(0, 4) === to.slice(0, 4)) return `${formatShortDate(from)} a ${end}`;
   return `${format(from, { dateStyle: "long" })} a ${end}`;
 }
+
+/** 13/05, 15:30, no horário do resort. */
+export const formatMoment = (moment: Date) =>
+  new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(moment);

@@ -2,6 +2,7 @@ import "dotenv/config";
 import { and, notExists, notInArray, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { suites } from "@/content/suites";
+import { saveStaff } from "@/lib/staff";
 import { getDb } from ".";
 import { reservations, rooms } from "./schema";
 
@@ -24,6 +25,14 @@ async function main() {
     )
     .onConflictDoNothing();
   console.log("Banco pronto: migrações aplicadas e unidades cadastradas.");
+
+  const { RECEPCAO_EMAIL: email, RECEPCAO_SENHA: password } = process.env;
+  if (email && password) {
+    await saveStaff({ name: "Recepção Áurea", email, password });
+    console.log("Acesso da recepção pronto em /recepcao.");
+  } else {
+    console.log("Sem RECEPCAO_EMAIL e RECEPCAO_SENHA no .env: a recepção fica sem acesso.");
+  }
   await db.$client.end();
 }
 

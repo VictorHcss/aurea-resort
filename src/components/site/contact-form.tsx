@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { sendMessage, type FormState } from "@/app/actions";
+import { openSiteChat } from "@/components/chat/site-chat";
 import { Field, FormMessage, SelectField, TextArea } from "@/components/ui/fields";
 import { Icon } from "@/components/ui/icons";
 import { emailField, nameField } from "@/components/ui/person-fields";
@@ -15,11 +16,12 @@ export function ContactForm() {
     return (
       <div role="status" className="animate-surgir rounded-painel bg-menta p-6">
         <span className="grid size-11 place-items-center rounded-full bg-mata text-white"><Icon name="check" /></span>
-        <h3 className="mt-5 text-3xl">Mensagem registrada</h3>
+        <h3 className="mt-5 text-3xl">Mensagem enviada</h3>
         <p className="mt-3 text-sm">
-          Obrigado pelo contato. Como o Áurea é um projeto demonstrativo, a
-          mensagem fica guardada no sistema, mas ninguém vai responder.
+          A resposta chega aqui no site, na conversa com o hotel. Ela fica
+          guardada neste navegador por 30 dias.
         </p>
+        <button type="button" className="botao mt-5" onClick={openSiteChat}>Abrir a conversa</button>
       </div>
     );
   const field = (name: string) => ({

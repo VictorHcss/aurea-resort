@@ -7,6 +7,8 @@ const paths = {
   plus: "M6 12h12M12 6v12",
   copy: "M9 9h10v10H9zM5 15V5h10",
   alert: "M12 7v6M12 16.5v.5",
+  chat: "M4 5.5h16v11h-9l-4.5 3.5v-3.5H4z",
+  close: "M6 6l12 12M18 6 6 18",
 } as const;
 
 export type IconName = keyof typeof paths;

@@ -2,8 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db";
-import { messages } from "@/db/schema";
+import { attachToReservation, findByVisitor, post, startVisitor } from "@/lib/chat";
 import {
   cancelReservation,
   createReservation,
@@ -12,6 +11,7 @@ import {
   type BookingResult,
 } from "@/lib/reservations";
 import { guestSchema, messageSchema, paymentSchema, staySchema } from "@/lib/stay";
+import { keepVisitor, visitorToken } from "@/lib/visitor-session";
 
 export type FormState = {
   message?: string;
@@ -58,6 +58,13 @@ export async function book(_: FormState, formData: FormData): Promise<FormState>
           ? "A última unidade acabou de ser reservada para essas datas. Troque as datas ou escolha outra acomodação."
           : "Essa acomodação não comporta tantos hóspedes. Escolha uma maior.",
     };
+  try {
+    const token = await visitorToken();
+    if (token) await attachToReservation(token, result.id, { name: guest.data.nome, email: guest.data.email });
+  } catch (error) {
+    // A reserva já existe: perder o histórico do chat não pode parecer uma falha.
+    console.error("Falha ao levar a conversa para a reserva", error);
+  }
   redirect(`/reserva/${result.id}`);
 }
 
@@ -107,6 +114,7 @@ export async function settleBooking(_: FormState, formData: FormData): Promise<F
   redirect(`/reserva/${id.data}`);
 }
 
+/** A página de contato abre uma conversa, ou continua a que já existe. */
 export async function sendMessage(_: FormState, formData: FormData): Promise<FormState> {
   const values = textFields(formData);
   const parsed = messageSchema.safeParse(values);
@@ -118,7 +126,15 @@ export async function sendMessage(_: FormState, formData: FormData): Promise<For
     };
   try {
     const { nome, email, assunto, mensagem } = parsed.data;
-    await getDb().insert(messages).values({ name: nome, email, subject: assunto, body: mensagem });
+    let token = await visitorToken();
+    let id = token && (await findByVisitor(token))?.id;
+    if (!id) {
+      const started = await startVisitor({ name: nome, email, subject: assunto });
+      if (started) ({ id, token } = started);
+    }
+    if (!id || !token || !(await post(id, "guest", mensagem)))
+      return { values, message: "Muitas mensagens em pouco tempo. Espere um minuto e tente de novo." };
+    await keepVisitor(token);
   } catch (error) {
     console.error("Falha ao registrar mensagem", error);
     return { values, message: "Não conseguimos registrar a mensagem. Tente de novo em instantes." };

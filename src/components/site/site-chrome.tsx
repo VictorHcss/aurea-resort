@@ -52,7 +52,7 @@ function SiteHeader({ active, overlay }: { active?: SiteHref; overlay: boolean }
 
 function SiteFooter() {
   return (
-    <footer className="escuro faixa bg-mata py-14 text-white">
+    <footer className="escuro faixa bg-mata pt-14 pb-20 text-white">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
         <p className="font-titulo text-[2rem] leading-none">ÁUREA RESORT</p>
         <p className="text-sm">
@@ -67,6 +67,9 @@ function SiteFooter() {
         sistema de reservas funciona, mas nada é cobrado e nenhum quarto espera
         por você.
       </p>
+      <Link href="/recepcao" prefetch={false} className="mt-4 inline-block py-2 text-[0.8125rem] font-semibold underline-offset-4 hover:underline">
+        Área da equipe
+      </Link>
     </footer>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
+import { ReservationChat } from "@/components/chat/reservation-chat";
 import { CancelForm, SettleForm } from "@/components/hospede/booking-forms";
 import { GuestLoading, GuestShell } from "@/components/hospede/guest-shell";
 import { guestsLabel, nightsLabel } from "@/components/hospede/stay-aside";
@@ -11,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Photo } from "@/components/ui/photo";
 import { getSuite } from "@/content/suites";
+import { findByReservation, readThread } from "@/lib/chat";
 import {
   addDays,
   formatCompactDate,
@@ -59,6 +61,7 @@ async function Content({ params }: Pick<PageProps<"/reserva/[id]">, "params">) {
   const suite = reservation && getSuite(reservation.suite);
   if (!reservation || !suite) notFound();
 
+  const thread = await readThread(await findByReservation(id));
   const { checkIn, checkOut } = reservation;
   const today = todayAtResort();
   const active = reservation.status === "confirmed";
@@ -152,6 +155,9 @@ async function Content({ params }: Pick<PageProps<"/reserva/[id]">, "params">) {
             <p className="mt-4 text-white/90 md:text-lg">
               {suite.name} · {formatDateRange(checkIn, checkOut)}
             </p>
+            <a href="#conversa" className="botao botao-ouro mt-6">
+              Falar com a recepção
+            </a>
           </div>
         </div>
       </section>
@@ -200,6 +206,7 @@ async function Content({ params }: Pick<PageProps<"/reserva/[id]">, "params">) {
               </Link>
             </section>
           )}
+          <ReservationChat id={reservation.id} initial={thread} />
           {reservation.notes && (
             <section
               aria-labelledby="pedido"
@@ -279,12 +286,12 @@ async function Content({ params }: Pick<PageProps<"/reserva/[id]">, "params">) {
                 <p className="mt-2.5 text-sm text-suave">
                   O prazo de cancelamento pelo site terminou em{" "}
                   {formatDate(deadline)}.{" "}
-                  <Link
-                    href="/contato"
+                  <a
+                    href="#conversa"
                     className="font-semibold text-mata underline underline-offset-4"
                   >
-                    Fale com a equipe
-                  </Link>
+                    Fale com a recepção
+                  </a>
                 </p>
               )}
             </section>

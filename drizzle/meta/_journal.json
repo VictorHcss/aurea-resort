@@ -22,6 +22,27 @@
       "when": 1798396105867,
       "tag": "0002_smooth_newton_destine",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798409215939,
+      "tag": "0003_recepcao",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798410880731,
+      "tag": "0004_conversas",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798410889225,
+      "tag": "0005_mensagens_viram_conversas",
+      "breakpoints": true
     }
   ]
 }

@@ -90,7 +90,9 @@ function Dates({ query, message }: { query: Query; message?: string }) {
           {message && <p role="alert" className="mb-4 rounded-controle bg-erro-claro p-3 text-sm font-medium text-erro">{message}</p>}
           <SearchForm key={JSON.stringify(query)} initial={query} suite={suite?.slug} maxGuests={suite?.maxGuests} />
         </section>
-        <Photo name={suite?.photo ?? "resort"} className="h-58 rounded-painel max-lg:order-first lg:sticky! lg:top-6 lg:h-[min(46rem,calc(100dvh-3rem))]" sizes="(min-width: 1024px) 34vw, 100vw" preload />
+        <div className="max-lg:order-first lg:sticky lg:top-6 lg:self-start">
+          <Photo name={suite?.photo ?? "resort"} className="h-58 rounded-painel lg:h-[min(46rem,calc(100dvh-3rem))]" sizes="(min-width: 1024px) 34vw, 100vw" preload />
+        </div>
       </div>
     </>
   );

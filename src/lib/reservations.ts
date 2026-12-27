@@ -40,7 +40,7 @@ export async function getAvailability(
 
 // Sem 0/O e 1/I, para o código poder ser ditado por telefone.
 const CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-const createCode = () =>
+export const createCode = () =>
   "AR-" +
   Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(32)]).join("");
 
@@ -112,6 +112,9 @@ export async function getReservation(id: string) {
       status: reservations.status,
       paymentMethod: reservations.paymentMethod,
       paymentStatus: reservations.paymentStatus,
+      arrivedAt: reservations.arrivedAt,
+      departedAt: reservations.departedAt,
+      createdAt: reservations.createdAt,
     })
     .from(reservations)
     .innerJoin(rooms, eq(rooms.id, reservations.roomId))

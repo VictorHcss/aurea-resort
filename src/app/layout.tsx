@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Suspense } from "react";
+import { SiteChat } from "@/components/chat/site-chat";
 import "./globals.css";
 
 const display = Cormorant_Garamond({ weight: "500", subsets: ["latin"], variable: "--font-display" });
@@ -25,6 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Ir para o conteúdo
         </a>
         {children}
+        <Suspense>
+          <SiteChat />
+        </Suspense>
       </body>
     </html>
   );

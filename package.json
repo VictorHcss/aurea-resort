@@ -10,10 +10,11 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test src/test/domain.test.ts",
-    "test:db": "tsx --test src/test/reservations.db.test.ts",
+    "test:db": "tsx --test src/test/reservations.db.test.ts src/test/reception.db.test.ts src/test/chat.db.test.ts",
     "db:up": "docker compose up -d --wait",
     "db:generate": "drizzle-kit generate",
-    "db:setup": "tsx src/db/setup.ts"
+    "db:setup": "tsx src/db/setup.ts",
+    "db:demo": "tsx src/db/demo.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.8",
